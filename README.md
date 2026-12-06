@@ -15,7 +15,7 @@
 
 ## 在 Codespaces 开始
 
-1. 将本目录作为一个 GitHub 仓库提交并推送。不要提交 .taskos-dev、令牌、数据库或 .env。
+1. 打开 [TaskOS GitHub 仓库](https://github.com/Humphrey-He/TaskOS)，确认 main 分支最新的 TaskOS M0 CI 通过。不要提交 .taskos-dev、令牌、数据库或 .env。
 2. 从该仓库创建 Codespace，使用仓库自带的 Dev Container。
 3. 等待 post-create 初始化完成。它会下载固定依赖、构建 CLI / Daemon，并建立一个独立的测试仓库。
 4. 在 Codespaces 终端启动：

@@ -8,13 +8,15 @@
 - CLI、HTTP / Unix API、Web 工作台。
 - 架构 ADR、状态与恢复协议、安全范围、API、验证记录和下一阶段任务。
 
-本地 Git 仓库已初始化为 main。没有擅自选择 GitHub 所属账户、公开性、目标仓库或启动计费云环境。
+代码已按项目所有者指定推送至 [Humphrey-He/TaskOS](https://github.com/Humphrey-He/TaskOS) 的 main 分支；保留远端初始化提交和 LICENSE。尚未创建真实 Codespace。
 
-## 发布到 GitHub
+## GitHub 与 CI
 
-先选择目标仓库，建议项目早期使用私有仓库。确认 .taskos-dev、.build、bin、数据库和凭证没有进入提交。
+后续在当前仓库提交并推送开发改动。确认 .taskos-dev、.build、bin、数据库和凭证没有进入提交。
 
-在项目目录检查并提交代码，然后关联目标仓库并推送 main。提交使用你自己的 Git 身份，不在项目中设置虚构作者信息。仓库地址由项目所有者确定。
+每次 push 或 pull request 自动触发 [TaskOS M0 CI](https://github.com/Humphrey-He/TaskOS/actions/workflows/ci.yml)，也支持手动触发。Ubuntu 24.04 runner 使用 .go-version 指定的 Go 补丁版本，运行格式检查、依赖一致性检查、go vet、race 测试、Daemon / CLI 构建和完整进程 smoke。当前 M0 不需要配置模型或部署 Secrets。
+
+CI 直接在 GitHub 托管 Linux runner 上执行；通过该流程不代表开发容器镜像或真实 Codespace 已验收。完整镜像与浏览器流程仍按下面步骤核验。
 
 从 GitHub 仓库的 Code / Codespaces 入口创建环境，选择本仓库的 TaskOS M0 配置。首次镜像和模块下载需要网络。
 

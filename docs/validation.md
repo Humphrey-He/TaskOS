@@ -2,7 +2,7 @@
 
 日期：2026年12月6日。
 
-阶段：已具备转入 Codespaces 继续开发的代码与配置基线。完整镜像构建、GitHub CI 与真实 Codespace 验收仍未完成，不将配置存在等同于云端环境已经运行。
+阶段：已具备转入 Codespaces 继续开发的代码与配置基线，已推送 GitHub 且托管 Linux CI 通过。完整开发镜像构建与真实 Codespace 验收仍未完成，不将 CI 通过等同于开发容器已经验收。
 
 ## 已通过
 
@@ -26,6 +26,10 @@
 | 版本兼容 | 未识别的 Workflow 版本在派发前失败，不消耗执行额度，不调用执行器 |
 | 开发容器 JSON | JSON 解析通过，镜像发布标签及 OCI 摘要已向 MCR 核验 |
 | GitHub Actions 引用 | checkout 和 setup-go 的 v6 标签已解析并固定为完整提交 SHA |
+| GitHub 托管 Linux CI | Ubuntu 24.04 / Go 1.27.4：gofmt、go mod tidy -diff、go mod verify、go vet、全量 race 测试、Daemon / CLI 构建全部通过 |
+| 完整进程 smoke | API 未鉴权拒绝、Unix IPC、审批与执行、报告 SHA-256、Daemon 重启和无重复执行尝试全部通过 |
+
+云端验证对应实现提交 `256fe5f245072fd88598aeafc3335347a59404d7`，由 push 自动触发；[Actions 运行记录](https://github.com/Humphrey-He/TaskOS/actions/runs/47631441720)已确认 success，verify job 耗时 1 分 44 秒。
 
 Windows 编译器为 Go 1.27.3。Linux 运行内核为 6.6.87.2-microsoft-standard-WSL2，运行的是交叉编译的 Linux 程序；这不等于 Codespaces 自身已验证。嵌入式驱动运行时报告 SQLite 3.54.1。
 
@@ -36,8 +40,7 @@ Linux 专属测试覆盖单 Daemon 文件锁、Socket 当前用户校验以及 H
 - Docker Hub 镜像拉取遇到网络超时；开发镜像源已改为微软官方 MCR。
 - MCR 清单与镜像下载可访问，但本机在镜像解压时出现底层 I/O / SIGBUS，WSL 曾出现启动错误，同时系统盘空间接近耗尽。完整 Dockerfile 构建未完成。
 - 最终开发镜像的 post-create 初始化和运行脚本未在完整容器内执行。
-- go test -race 已配置到 Linux CI，但本轮没有取得该 CI 的实际通过结果。
-- 未创建或连接远程 GitHub 仓库，未创建真实 Codespace。
+- 尚未创建真实 Codespace；GitHub 仓库连接、代码推送和托管 Linux CI 已完成。
 - 未做浏览器交互与桌面兼容性验收；API、静态资源构建和 JavaScript 语法已检查。
 - Namespace、Landlock、Seccomp、cgroup 强制约束仍属于未实现能力，没有伪装成通过。
 
