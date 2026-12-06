@@ -1,0 +1,14 @@
+.taskos-dev/
+.build/
+bin/
+coverage.out
+*.db
+*.db-shm
+*.db-wal
+*.sock
+.env
+.env.*
+!.env.example
+!*.env.example
+node_modules/
+~$*.docx

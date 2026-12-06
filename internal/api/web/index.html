@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TaskOS 开发工作台</title><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script></head>
+<body>
+<header><div><strong>TaskOS</strong><span>M0 开发工作台</span></div><p>受限仓库检查、审批与可恢复执行</p></header>
+<main>
+<section class="notice"><strong>当前能力边界</strong><p>固定工作流只检查受信任仓库的 Git 元数据并生成报告。不会调用模型、应用补丁或执行任意命令。“成功”表示报告流程通过核验，不代表任意自然语言目标已完成。</p></section>
+<section id="login"><h1>连接开发环境</h1><p>在终端运行 <code>./bin/taskosctl token</code>，把令牌粘贴到这里。令牌只保存在当前页面内存中。</p><form id="connect"><label>API 令牌<input id="token" type="password" autocomplete="off" required></label><button>连接</button></form></section>
+<div id="workspace" hidden>
+<div class="toolbar"><h1>任务工作台</h1><button id="disconnect" class="secondary">断开</button></div>
+<section><h2>创建仓库检查任务</h2><form id="create"><label>报告标题<input id="goal" value="检查测试仓库并生成可追溯报告" maxlength="500" required></label><label>允许范围内的仓库根目录<input id="repository" required></label><p class="muted">创建后需要单独审批。额度为 2 个 Activity：仓库检查、报告生成。</p><button>创建待审批任务</button></form></section>
+<div class="columns"><section><div class="toolbar"><h2>任务</h2><button id="refresh" class="secondary">刷新</button></div><div id="tasks"></div></section><section id="detail"><h2>任务详情</h2><p class="muted">选择任务查看目标、授权摘要、执行阶段和证据。</p></section></div>
+</div>
+<p id="message" role="status" aria-live="polite"></p>
+</main><footer>本页面应通过 Codespaces Private 端口访问。doctor 的 DETECTED 不等于已验证隔离。</footer>
+</body></html>

@@ -1,0 +1,9 @@
+.git
+.build
+.taskos-dev
+bin
+coverage.out
+*.docx
+assets
+.env
+.env.*

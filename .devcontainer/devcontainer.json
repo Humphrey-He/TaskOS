@@ -1,0 +1,34 @@
+{
+  "name": "TaskOS M0",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "remoteUser": "vscode",
+  "containerEnv": {
+    "TASKOS_DATA_DIR": "${containerWorkspaceFolder}/.taskos-dev",
+    "TASKOS_HTTP_ADDR": "127.0.0.1:8080"
+  },
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "TaskOS private development workbench",
+      "onAutoForward": "notify",
+      "protocol": "http"
+    }
+  },
+  "postCreateCommand": "bash scripts/bootstrap.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["golang.Go"],
+      "settings": {
+        "go.toolsManagement.autoUpdate": false,
+        "editor.formatOnSave": true,
+        "[go]": {"editor.defaultFormatter": "golang.Go"}
+      }
+    },
+    "codespaces": {
+      "openFiles": ["README.md", "docs/next-phase.md"]
+    }
+  }
+}
