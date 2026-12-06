@@ -7,9 +7,35 @@ usage() {
 Usage: bash scripts/install-claude-code.sh [stable|latest|X.Y.Z]
 
 Install Claude Code for the current Linux user (Codespaces: vscode).
-The default release channel is stable. No sudo or Node.js is required.
+The default release channel is stable. Node.js is not required.
+Run without sudo; a root-owned cache may need a scoped ownership repair.
 EOF
 }
+
+ensure_claude_cache_directory() {
+  local cache_directory="$1"
+  # Never change ownership through a symlink or recursively across user data.
+  if [[ -L "$cache_directory" ]] && [[ ! -d "$cache_directory" || ! -w "$cache_directory" || ! -x "$cache_directory" ]]; then
+    printf 'Cache path is an unwritable symlink; leaving it unchanged: %s\n' "$cache_directory" >&2
+    return 1
+  fi
+  if [[ -d "$cache_directory" ]] && [[ ! -w "$cache_directory" || ! -x "$cache_directory" ]]; then
+    if [[ "$(stat -c %u -- "$cache_directory")" == 0 ]] && command -v sudo >/dev/null 2>&1; then
+      printf 'Repairing root-owned cache directory: %s\n' "$cache_directory"
+      if ! sudo -n chown --no-dereference -- "$(id -u):$(id -g)" "$cache_directory"; then
+        printf 'Cache repair requires permission to change this directory owner.\n' >&2
+        return 1
+      fi
+    fi
+  fi
+  if ! mkdir -p -- "$cache_directory" || [[ ! -w "$cache_directory" || ! -x "$cache_directory" ]]; then
+    printf 'Cache directory is not writable; restore its owner/permissions before installing: %s\n' "$cache_directory" >&2
+    return 1
+  fi
+}
+
+# Allow the permission regression test to source the helper without installing.
+if [[ "${BASH_SOURCE[0]}" != "$0" ]]; then return 0; fi
 
 if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
   usage
@@ -32,6 +58,9 @@ if ! command -v curl >/dev/null 2>&1; then
   printf 'curl is required; the TaskOS development container includes it.\n' >&2
   exit 1
 fi
+
+ensure_claude_cache_directory "$HOME/.cache"
+ensure_claude_cache_directory "$HOME/.cache/claude"
 
 INSTALL_DIR="$(mktemp -d "${TMPDIR:-/tmp}/taskos-claude-install.XXXXXX")"
 trap 'rm -rf -- "$INSTALL_DIR"' EXIT

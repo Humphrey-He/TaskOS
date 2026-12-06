@@ -7,7 +7,7 @@ RUN apt-get update \
        build-essential pkg-config strace sudo \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /go/pkg/mod /home/vscode/.cache/go-build /workspaces/TaskOS \
-    && chown vscode:vscode /go /go/pkg /go/pkg/mod /home/vscode/.cache/go-build /workspaces/TaskOS
+    && chown vscode:vscode /go /go/pkg /go/pkg/mod /home/vscode/.cache /home/vscode/.cache/go-build /workspaces/TaskOS
 
 ENV GOTOOLCHAIN=local \
     GOPROXY=https://proxy.golang.org,direct \

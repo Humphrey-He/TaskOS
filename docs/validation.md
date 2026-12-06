@@ -40,7 +40,7 @@ Linux 专属测试覆盖单 Daemon 文件锁、Socket 当前用户校验以及 H
 - Docker Hub 镜像拉取遇到网络超时；开发镜像源已改为微软官方 MCR。
 - MCR 清单与镜像下载可访问，但本机在镜像解压时出现底层 I/O / SIGBUS，WSL 曾出现启动错误，同时系统盘空间接近耗尽。完整 Dockerfile 构建未完成。
 - 最终开发镜像的 post-create 初始化和运行脚本未在完整容器内执行。
-- 尚未创建真实 Codespace；GitHub 仓库连接、代码推送和托管 Linux CI 已完成。
+- 项目所有者已在真实 Codespace 尝试安装 Claude Code，并反馈缓存目录权限问题；完整环境验收尚未完成。GitHub 仓库连接、代码推送和托管 Linux CI 已完成。
 - 未做浏览器交互与桌面兼容性验收；API、静态资源构建和 JavaScript 语法已检查。
 - Namespace、Landlock、Seccomp、cgroup 强制约束仍属于未实现能力，没有伪装成通过。
 
