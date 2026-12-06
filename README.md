@@ -47,6 +47,8 @@ demo 仅创建待审批任务，不自动授予权限。TASK_ID 用实际返回�
 
 需要在 Codespaces 使用 Claude Code 开发时，可执行 `bash scripts/install-claude-code.sh`，然后按 [安装与登录说明](docs/codespaces-handoff.md#安装-claude-code可选) 操作。
 
+使用星驰中转和固定模型 `gpt-6.1-sol` 时，运行 `bash scripts/init-claude.sh`；凭证通过 Codespaces Secret `XINGCHI_API_KEY` 或隐藏输入提供，详见 [中转初始化说明](docs/codespaces-handoff.md#星驰中转初始化与固定模型)。
+
 ## 无 Codespaces 时验证开发容器
 
 ~~~bash

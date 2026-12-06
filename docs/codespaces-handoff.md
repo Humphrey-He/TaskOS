@@ -65,6 +65,22 @@ claude
 
 这是可选开发工具，bootstrap 不会自动安装。容器重建后若程序不存在，可重新运行脚本。CI 检查 Bash 语法，并用临时目录复现 root 缓存权限问题，验证定点修复及保护无关文件的行为；不下载 Claude Code 或发起模型请求。
 
+## 星驰中转初始化与固定模型
+
+使用 `scripts/init-claude.sh` 启动 Claude Code，预设网关为 `https://api.xingchiapi.com`，启动模型为 `gpt-6.1-sol`。脚本将主模型、sonnet / opus / haiku / fable 别名和子代理默认模型统一到该 ID；配置作用于本次启动，不覆盖全局 Claude 设置。每次使用此入口启动即可，若 CLI 未安装会先调用本仓库的安装脚本。
+
+在 GitHub 个人 Settings → Codespaces → Secrets 中创建 `XINGCHI_API_KEY`，值填写中转站新生成的 Key，并授权 TaskOS 仓库使用。停止再启动现有 Codespace，让 Secret 注入环境。也可不配置 Secret，在运行脚本时通过隐藏提示输入 Key：
+
+~~~bash
+bash scripts/init-claude.sh
+~~~
+
+Key 仅进入本次会话的环境变量，不写入脚本、Git 或用户配置文件。只读取专用于该站的 XINGCHI_API_KEY，不自动复用其他服务的 Key。若 Key 曾粘贴到聊天或公开位置，应先撤销并重新生成。
+
+提供的 `/v1` 是 API 路径前缀，Claude Code 请求会追加 `/v1/messages`，因此此脚本使用域名根地址，避免重复路径。中转站必须在该接口支持 `gpt-6.1-sol`，并提供 Claude Code 所需的 Anthropic Messages、流式和工具调用兼容；仅支持 OpenAI 接口时，这个初始化脚本不能完成协议转换。模型名配置不代表已验证中转站实际提供的模型。
+
+进入 CLI 后用 `/status` 核对地址、认证来源与模型。CI 使用替代命令检查环境变量、模型设置、缺少凭证的报错和日志不泄露凭证，不调用中转站或消耗模型额度。
+
 ## 环境和成本
 
 M0 不需要模型 API Key、GPU、远程数据库或常驻云服务器。Codespaces 停止会中断进程；删除环境会失去没有推送或备份的数据。不要依赖开发环境持续运行后台生产任务。

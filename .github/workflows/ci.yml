@@ -21,6 +21,8 @@ jobs:
           persist-credentials: false
       - name: Verify Claude installer cache permissions
         run: bash tests/scripts/claude-install-permissions.sh
+      - name: Verify Claude gateway initialization
+        run: bash tests/scripts/claude-init.sh
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
           go-version-file: .go-version
