@@ -47,6 +47,22 @@ bootstrap 是 post-create 的默认动作，完成后无需重复；上面的第
 4. 重启 Daemon 后任务仍可查看，未增加执行尝试。
 5. doctor 对未实现沙箱仍显示 UNVERIFIED / UNSUPPORTED。
 
+## 安装 Claude Code（可选）
+
+在 Codespaces 的项目根目录，用普通 vscode 用户运行：
+
+~~~bash
+bash scripts/install-claude-code.sh
+export PATH="$HOME/.local/bin:$PATH"
+claude
+~~~
+
+脚本下载并执行 [Anthropic 官方原生安装器](https://code.claude.com/docs/en/setup)，默认选择 stable，也可运行 `bash scripts/install-claude-code.sh latest` 或传入具体的 X.Y.Z 版本。无需 sudo 或 npm；安装器管理用户目录下的程序，脚本为后续 Bash 终端补充 PATH。当前终端需要执行上面的 export，或重新打开终端。
+
+首次启动 claude 后，按终端提示在浏览器完成你自己的账号授权。安装脚本不代为登录、不保存 API Key；若选择 API Key 认证，将 ANTHROPIC_API_KEY 配置为 Codespaces Secret，避免写入仓库。Claude Code 的授权或 API 费用独立于 GitHub Codespaces 和 TaskOS。
+
+这是可选开发工具，bootstrap 不会自动安装。容器重建后若程序不存在，可重新运行脚本。CI 只检查该脚本的 Bash 语法，不下载 Claude Code 或发起模型请求。
+
 ## 环境和成本
 
 M0 不需要模型 API Key、GPU、远程数据库或常驻云服务器。Codespaces 停止会中断进程；删除环境会失去没有推送或备份的数据。不要依赖开发环境持续运行后台生产任务。

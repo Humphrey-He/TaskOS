@@ -45,6 +45,8 @@ bash scripts/dev.sh
 
 demo 仅创建待审批任务，不自动授予权限。TASK_ID 用实际返回值替换。查看报告可使用工作台，或运行 taskosctl artifact ARTIFACT_ID。
 
+需要在 Codespaces 使用 Claude Code 开发时，可执行 `bash scripts/install-claude-code.sh`，然后按 [安装与登录说明](docs/codespaces-handoff.md#安装-claude-code可选) 操作。
+
 ## 无 Codespaces 时验证开发容器
 
 ~~~bash
